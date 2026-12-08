@@ -1,0 +1,87 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    font: "JetBrainsMono Nerd Font 11";
+    display-drun: "INTROOT";
+    display-run: "CMD";
+    display-window: "WIN";
+    drun-display-format: "{name}";
+}
+
+* {
+    bg: #0b0d10;
+    bg-alt: #15191e;
+    fg: #e6edf3;
+    green: #00ff66;
+    green-dim: #14532d;
+    red: #ff2a4b;
+
+    background-color: @bg;
+    text-color: @fg;
+    margin: 0;
+    padding: 0;
+    spacing: 0;
+}
+
+window {
+    width: 520px;
+    border: 2px;
+    border-color: @green;
+    border-radius: 6px;
+    background-color: @bg;
+}
+
+mainbox {
+    padding: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @green-dim;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 0 0 10px 0;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @red;
+    background-color: @bg-alt;
+    margin: 0 10px 0 0;
+}
+
+entry {
+    background-color: @bg-alt;
+    text-color: @green;
+    placeholder: "Rechercher...";
+    placeholder-color: #6e7681;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+}
+
+element {
+    padding: 8px 10px;
+    border-radius: 4px;
+}
+
+element selected {
+    background-color: @green-dim;
+    text-color: @green;
+}
+
+element-icon {
+    size: 20px;
+    margin: 0 10px 0 0;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}

@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+# Démarrage du gestionnaire de raccourcis sxhkd
+pgrep -x sxhkd > /dev/null || sxhkd &
+
+# Configuration des bureaux virtuels (workspaces)
+bspc monitor -d 1 2 3 4 5 6
+
+# Apparence des fenêtres (Thème Rouge / Vert Introot)
+bspc config border_width          2
+bspc config window_gap            10
+bspc config split_ratio           0.52
+bspc config borderless_monocle    true
+bspc config gapless_monocle       true
+bspc config focus_follows_pointer true
+
+bspc config focused_border_color  "#00ff66"
+bspc config normal_border_color   "#1e2329"
+bspc config active_border_color   "#14532d"
+bspc config presel_feedback_color "#ff2a4b"
+
+# Règles d'affichage pour certaines fenêtres
+bspc rule -a Pavucontrol state=floating
+bspc rule -a Lxappearance state=floating
+
+# Lancement des composants de l'environnement Introot
+# 1. Compositeur (transparence et ombres)
+pgrep -x picom > /dev/null || picom --config "$HOME/.config/picom/picom.conf" &
+
+# 2. Notifications
+pgrep -x dunst > /dev/null || dunst &
+
+# 3. Barre Polybar
+if [ -x "$HOME/.config/polybar/launch.sh" ]; then
+    "$HOME/.config/polybar/launch.sh" &
+fi
+
+# 4. Fond d'écran (charge le wallpaper Introot s'il existe, sinon fond sombre uni)
+if [ -f "$HOME/.config/bspwm/wallpaper.jpg" ]; then
+    feh --bg-fill "$HOME/.config/bspwm/wallpaper.jpg" &
+elif [ -f "$HOME/.config/bspwm/wallpaper.png" ]; then
+    feh --bg-fill "$HOME/.config/bspwm/wallpaper.png" &
+else
+    xsetroot -solid "#0b0d10" &
+fi
+
+# Curseur souris standard
+xsetroot -cursor_name left_ptr &

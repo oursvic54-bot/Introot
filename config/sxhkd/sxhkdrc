@@ -1,0 +1,77 @@
+# ==========================================
+#   Raccourcis clavier Introot (sxhkd)
+# ==========================================
+
+# Ouvrir le terminal principal (Kitty) ou secondaire (Alacritty)
+super + Return
+	kitty
+
+super + alt + Return
+	alacritty
+
+# Lanceur d'applications (Rofi)
+super + shift + Return
+	rofi -show drun
+
+super + d
+	rofi -show drun
+
+# Recharger sxhkd ou redémarrer bspwm
+super + Escape
+	pkill -USR1 -x sxhkd
+
+super + alt + r
+	bspc wm -r
+
+# Quitter bspwm
+super + alt + q
+	bspc quit
+
+# Fermer ou tuer la fenêtre active
+super + w
+	bspc node -c
+
+super + shift + w
+	bspc node -k
+
+# Modes d'affichage (Tiled / Monocle / Flottant / Plein écran)
+super + Tab
+	bspc desktop -l next
+
+super + t
+	bspc node -t tiled
+
+super + space
+	bspc node -t \~floating
+
+super + f
+	bspc node -t \~fullscreen
+
+# Naviguer entre les fenêtres (directionnel)
+super + {h,j,k,l}
+	bspc node -f {west,south,north,east}
+
+# Déplacer une fenêtre (directionnel)
+super + ctrl + {h,j,k,l}
+	bspc node -s {west,south,north,east}
+
+# Redimensionner une fenêtre
+super + alt + {h,j,k,l}
+	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# Changer de bureau virtuel (1 à 6) ou y envoyer une fenêtre
+super + {1-6}
+	bspc desktop -f '^{1-6}'
+
+super + shift + {1-6}
+	bspc node -d '^{1-6}'
+
+# Contrôle du volume audio (si pulseaudio/pipewire est actif)
+XF86AudioRaiseVolume
+	pactl set-sink-volume @DEFAULT_SINK@ +5%
+
+XF86AudioLowerVolume
+	pactl set-sink-volume @DEFAULT_SINK@ -5%
+
+XF86AudioMute
+	pactl set-sink-mute @DEFAULT_SINK@ toggle
