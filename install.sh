@@ -1,3 +1,4 @@
+cat << 'EOF' > ~/Introot/install.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -31,14 +32,23 @@ detect_and_install_packages() {
     info "Détection du système et installation des dépendances..."
 
     local arch_pkgs=(
-        bspwm sxhkd polybar rofi dunst picom feh xclip xdotool starship kitty alacritty
+        bspwm sxhkd polybar rofi dunst feh xclip xdotool starship kitty alacritty
     )
     local debian_pkgs=(
         bspwm sxhkd polybar rofi dunst picom feh xclip xdotool curl unzip kitty alacritty
     )
 
     if command -v pacman >/dev/null 2>&1; then
-        sudo pacman -Syu --noconfirm --needed "${arch_pkgs[@]}"
+        sudo pacman -Sy --noconfirm
+        for pkg in "${arch_pkgs[@]}"; do
+            sudo pacman -S --noconfirm --needed "$pkg" || warn "Paquet ignoré ou déjà présent : $pkg"
+        done
+        # Installe picom uniquement si aucun compositeur picom (ex: picom-simpleanims-git) n'est déjà installé
+        if ! command -v picom >/dev/null 2>&1; then
+            sudo pacman -S --noconfirm --needed picom || warn "Impossible d'installer picom automatiquement."
+        else
+            info "Compositeur picom déjà installé ($(picom --version 2>/dev/null || echo 'fork détecté')), conservation de la version actuelle."
+        fi
     elif command -v apt-get >/dev/null 2>&1; then
         sudo apt-get update -y
         sudo apt-get install -y "${debian_pkgs[@]}" || true
@@ -83,19 +93,16 @@ deploy_configs_and_scripts() {
         cp -rf "$REPO_DIR/config/." "$CONFIG_DIR/"
     fi
 
-    # Configuration Starship (prompt rouge/vert)
     if [ -f "$REPO_DIR/config/starship/starship.toml" ]; then
         cp -f "$REPO_DIR/config/starship/starship.toml" "$CONFIG_DIR/starship.toml"
     fi
 
-    # Scripts utilitaires dans ~/Introot/scripts
     mkdir -p "$HOME/Introot/scripts" "$HOME/Introot/wallpapers"
 
     if [ -d "$REPO_DIR/scripts" ]; then
         cp -rf "$REPO_DIR/scripts/." "$HOME/Introot/scripts/"
     fi
 
-    # Création de random-wallpaper.sh si absent du dépôt
     if [ ! -f "$HOME/Introot/scripts/random-wallpaper.sh" ]; then
         cat << 'WP_SCRIPT' > "$HOME/Introot/scripts/random-wallpaper.sh"
 #!/usr/bin/env bash
@@ -115,7 +122,6 @@ WP_SCRIPT
 
     chmod +x "$HOME/Introot/scripts/"*.sh 2>/dev/null || true
 
-    # Copie des fonds d'écran (Introot_wp1 à Introot_wp13)
     if [ -d "$REPO_DIR/wallpapers" ] && [ "$(ls -A "$REPO_DIR/wallpapers" 2>/dev/null)" ]; then
         cp -rf "$REPO_DIR/wallpapers/." "$HOME/Introot/wallpapers/"
         info "Fonds d'écran copiés dans ~/Introot/wallpapers/"
@@ -196,3 +202,6 @@ main() {
 }
 
 main "$@"
+EOF
+
+chmod +x ~/Introot/install.sh
