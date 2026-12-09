@@ -46,3 +46,4 @@ fi
 
 # Curseur souris standard
 xsetroot -cursor_name left_ptr &
+"$HOME/Introot/scripts/random-wallpaper.sh" &
