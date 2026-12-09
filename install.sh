@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/Introot/install.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -197,6 +196,3 @@ main() {
 }
 
 main "$@"
-EOF
-
-chmod +x ~/Introot/install.sh
