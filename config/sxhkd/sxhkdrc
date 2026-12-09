@@ -75,3 +75,10 @@ XF86AudioLowerVolume
 
 XF86AudioMute
 	pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+cat << 'EOF' >> ~/Introot/config/sxhkd/sxhkdrc
+
+# Afficher le guide des raccourcis
+super + F1
+    $HOME/Introot/scripts/show-shortcuts.sh
+EOF
